@@ -32,9 +32,9 @@ public class Usuario implements Serializable {
     @Size(max = 150)
     private String correo;
 
-    @Column(length = 255)
+    @Column(nullable = false, length = 255)
     private String contrasena;
-
+    
     @Column(nullable = false, length = 30)
     @NotBlank
     private String rol;

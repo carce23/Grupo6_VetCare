@@ -21,6 +21,9 @@ public class MascotaController {
     public String listado(Model model) {
         model.addAttribute("mascotas",
                 mascotaService.listarMascotas());
+        model.addAttribute("nombresClientes",
+                mascotaService.obtenerNombresClientes());
+
         return "mascota/listado";
     }
 

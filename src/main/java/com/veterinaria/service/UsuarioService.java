@@ -9,12 +9,16 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @Service
 @RequiredArgsConstructor
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
+    
+    private final BCryptPasswordEncoder passwordEncoder =
+        new BCryptPasswordEncoder();
 
     @Transactional(readOnly = true)
     public List<Usuario> getUsuarios() {
@@ -30,10 +34,10 @@ public class UsuarioService {
     public void save(Usuario usuario) {
 
         if (usuario.getIdUsuario() == null) {
-
-            usuario.setContrasena(null);
+            usuario.setContrasena(
+                    passwordEncoder.encode(usuario.getContrasena())
+            );
             usuarioRepository.saveAndFlush(usuario);
-
         } else {
 
             Usuario existente = usuarioRepository.findById(
