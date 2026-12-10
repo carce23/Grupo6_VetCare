@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <section th:replace="~{cita/fragmentos :: agregar}"></section>
+
+        <section th:replace="~{cita/fragmentos :: listado}"></section>
+
+        <section th:replace="~{cita/fragmentos :: confirmarCancelar}"></section>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+        <script th:src="@{/js/rutinas.js}"></script>
+
+    </body>
+
+</html>

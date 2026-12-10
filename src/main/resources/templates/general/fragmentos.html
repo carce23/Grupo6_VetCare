@@ -10,7 +10,7 @@
               rel="stylesheet"/>
 
         <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"
-                defer></script>
+        defer></script>
     </head>
 
     <header th:fragment="header">
@@ -48,9 +48,31 @@
 
                         <li class="nav-item">
                             <a class="nav-link"
-                                th:href="@{/mascota/listado}">
+                               th:href="@{/mascota/listado}">
                                 Mascotas
                             </a>
+                            
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               th:href="@{/cita/listado}">
+
+                                [[#{plantilla.citas}]]
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               th:href="@{/historial/listado}">
+
+                                [[#{plantilla.historial}]]
+
+                            </a>
+
+                        </li>
                         </li>
 
                     </ul>
