@@ -24,6 +24,12 @@ public class MascotaService {
         return mascotaRepository.findAll();
     }
 
+    
+    public List<Mascota> listarMascotasPorCliente(Long idCliente) {
+        return mascotaRepository.findByIdClienteOrderByNombreAsc(idCliente);
+    }
+    
+    
     public Map<Long, String> obtenerNombresClientes() {
         Map<Long, String> nombresClientes = new HashMap<>();
 

@@ -37,7 +37,7 @@ public class SecurityConfig {
         http.authenticationProvider(authenticationProvider())
             .authorizeHttpRequests(auth -> auth
                     
-            // Páginas públicas
+            //paginas publicas
             .requestMatchers(
                 "/login",
                 "/registro",
@@ -48,11 +48,18 @@ public class SecurityConfig {
                 "/images/**"
             ).permitAll()
 
-            // Solo administradores
+            //solo clientes
+            .requestMatchers("/mascota/**")
+                .hasRole("CLIENTE")                    
+
+            //solo administradores
             .requestMatchers("/usuario/**")
                 .hasRole("ADMIN")
-
-            // Administradores y veterinarios
+            .requestMatchers("/producto/**")
+                .hasRole("ADMIN")
+                    
+                    
+            //administradores y veterinarios
             .requestMatchers("/mascota/**")
                 .hasAnyRole("ADMIN", "VETERINARIO")
 
@@ -62,9 +69,6 @@ public class SecurityConfig {
             .requestMatchers("/historial/**")
                 .hasAnyRole("ADMIN", "VETERINARIO")
 
-            // Solo administradores
-            .requestMatchers("/producto/**")
-                .hasRole("ADMIN")
 
             // Cualquier usuario autenticado
             .anyRequest().authenticated()
@@ -75,7 +79,7 @@ public class SecurityConfig {
             .passwordParameter("contrasena")
             .defaultSuccessUrl("/", true)
             .permitAll()
-        )
+        )          
         .logout(logout -> logout
             .logoutSuccessUrl("/login?logout")
             .permitAll()

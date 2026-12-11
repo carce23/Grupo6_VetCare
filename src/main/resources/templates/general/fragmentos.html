@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
     <head th:fragment="head">
         <meta charset="UTF-8"/>
@@ -10,7 +12,7 @@
               rel="stylesheet"/>
 
         <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"
-        defer></script>
+                defer></script>
     </head>
 
     <header th:fragment="header">
@@ -33,31 +35,44 @@
                 <div class="collapse navbar-collapse" id="navbarMenu">
                     <ul class="navbar-nav">
 
+                        <!-- Módulo común -->
                         <li class="nav-item">
                             <a class="nav-link" th:href="@{/}">Inicio</a>
                         </li>
 
-                        <li class="nav-item">
+                        <!-- Solo ADMIN -->
+                        <li class="nav-item" sec:authorize="hasRole('ADMIN')">
                             <a class="nav-link" th:href="@{/usuario/listado}">
                                 Usuarios
                             </a>
                         </li>
 
-                        <li class="nav-item">
+                        <!-- ADMIN y VETERINARIO -->
+                        <li class="nav-item"
+                            sec:authorize="hasAnyRole('ADMIN', 'VETERINARIO')">
                             <a class="nav-link" th:href="@{/mascota/listado}">
                                 Mascotas
                             </a>
                         </li>
 
-                        <li class="nav-item">
+                        <li class="nav-item"
+                            sec:authorize="hasAnyRole('ADMIN', 'VETERINARIO')">
                             <a class="nav-link" th:href="@{/cita/listado}">
                                 [[#{plantilla.citas}]]
                             </a>
                         </li>
 
-                        <li class="nav-item">
+                        <li class="nav-item"
+                            sec:authorize="hasAnyRole('ADMIN', 'VETERINARIO')">
                             <a class="nav-link" th:href="@{/historial/listado}">
                                 [[#{plantilla.historial}]]
+                            </a>
+                        </li>
+
+                        <!-- Solo CLIENTE -->
+                        <li class="nav-item" sec:authorize="hasRole('CLIENTE')">
+                            <a class="nav-link" th:href="@{/cliente/mascotas}">
+                                Mis mascotas
                             </a>
                         </li>
 

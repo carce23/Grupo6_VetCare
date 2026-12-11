@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+    <header th:replace="~{general/fragmentos :: header}"></header>
+
+    <main class="container mt-5">
+
+        <h2 class="mb-4">Mis mascotas</h2>
+
+        <div th:if="${#lists.isEmpty(mascotas)}"
+             class="alert alert-info">
+            Todavía no tienes mascotas registradas.
+        </div>
+
+        <div class="table-responsive"
+             th:if="${not #lists.isEmpty(mascotas)}">
+
+            <table class="table table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Especie</th>
+                        <th>Raza</th>
+                        <th>Edad</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="mascota : ${mascotas}">
+                        <td th:text="${mascota.nombre}"></td>
+                        <td th:text="${mascota.especie}"></td>
+                        <td th:text="${mascota.raza}"></td>
+                        <td th:text="${mascota.edad}"></td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </main>
+
+    <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+</html>
