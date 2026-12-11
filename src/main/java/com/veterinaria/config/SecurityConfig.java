@@ -37,38 +37,49 @@ public class SecurityConfig {
         http.authenticationProvider(authenticationProvider())
             .authorizeHttpRequests(auth -> auth
                     
-                 //paginas publicas   
-                .requestMatchers(
-                    "/login",
-                    "/registro",
-                    "/verificar-correo/**",
-                    "/webjars/**",
-                    "/css/**",
-                    "/js/**",
-                    "/images/**"
-                ).permitAll()
+            // Páginas públicas
+            .requestMatchers(
+                "/login",
+                "/registro",
+                "/verificar-correo/**",
+                "/webjars/**",
+                "/css/**",
+                "/js/**",
+                "/images/**"
+            ).permitAll()
 
-                // Solo administradores
-                .requestMatchers("/usuario/**").hasRole("ADMIN")
+            // Solo administradores
+            .requestMatchers("/usuario/**")
+                .hasRole("ADMIN")
 
-                // Administradores y veterinarios
-                .requestMatchers("/mascota/**")
-                    .hasAnyRole("ADMIN", "VETERINARIO")
+            // Administradores y veterinarios
+            .requestMatchers("/mascota/**")
+                .hasAnyRole("ADMIN", "VETERINARIO")
 
-                // Cualquier usuario autenticado
-                .anyRequest().authenticated()
-            )
-            .formLogin(form -> form
-                .loginPage("/login")
-                .usernameParameter("correo")
-                .passwordParameter("contrasena")
-                .defaultSuccessUrl("/", true)
-                .permitAll()
-            )
-            .logout(logout -> logout
-                .logoutSuccessUrl("/login?logout")
-                .permitAll()
-            );
+            .requestMatchers("/cita/**")
+                .hasAnyRole("ADMIN", "VETERINARIO")
+
+            .requestMatchers("/historial/**")
+                .hasAnyRole("ADMIN", "VETERINARIO")
+
+            // Solo administradores
+            .requestMatchers("/producto/**")
+                .hasRole("ADMIN")
+
+            // Cualquier usuario autenticado
+            .anyRequest().authenticated()
+        )
+        .formLogin(form -> form
+            .loginPage("/login")
+            .usernameParameter("correo")
+            .passwordParameter("contrasena")
+            .defaultSuccessUrl("/", true)
+            .permitAll()
+        )
+        .logout(logout -> logout
+            .logoutSuccessUrl("/login?logout")
+            .permitAll()
+        );
 
         return http.build();
     }

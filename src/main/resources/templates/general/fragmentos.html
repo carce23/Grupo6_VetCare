@@ -34,50 +34,42 @@
                     <ul class="navbar-nav">
 
                         <li class="nav-item">
-                            <a class="nav-link" th:href="@{/}">
-                                Inicio
-                            </a>
+                            <a class="nav-link" th:href="@{/}">Inicio</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
-                               th:href="@{/usuario/listado}">
+                            <a class="nav-link" th:href="@{/usuario/listado}">
                                 Usuarios
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
-                               th:href="@{/mascota/listado}">
+                            <a class="nav-link" th:href="@{/mascota/listado}">
                                 Mascotas
                             </a>
-                            
+                        </li>
+
                         <li class="nav-item">
-
-                            <a class="nav-link"
-                               th:href="@{/cita/listado}">
-
+                            <a class="nav-link" th:href="@{/cita/listado}">
                                 [[#{plantilla.citas}]]
-
                             </a>
-
                         </li>
 
                         <li class="nav-item">
-
-                            <a class="nav-link"
-                               th:href="@{/historial/listado}">
-
+                            <a class="nav-link" th:href="@{/historial/listado}">
                                 [[#{plantilla.historial}]]
-
                             </a>
-
-                        </li>
                         </li>
 
                     </ul>
-                </div>
 
+                    <form th:action="@{/logout}" method="post" class="ms-auto">
+                        <button type="submit" class="btn btn-outline-danger">
+                            Cerrar sesión
+                        </button>
+                    </form>
+
+                </div>
             </div>
         </nav>
     </header>
