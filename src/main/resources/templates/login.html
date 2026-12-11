@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body class="bg-light">
+
+    <main class="container d-flex justify-content-center align-items-center"
+          style="min-height: 85vh;">
+
+        <div class="card shadow p-4" style="width: 100%; max-width: 430px;">
+
+            <div class="text-center mb-4">
+                <h1 class="fw-bold">VetCare</h1>
+                <p class="text-muted">
+                    Bienvenido a nuestra plataforma veterinaria
+                </p>
+            </div>
+
+            <h4 class="text-center mb-4">Iniciar sesión</h4>
+
+            <div th:if="${param.error}"
+                 class="alert alert-danger">
+                Correo o contraseña incorrectos, o cuenta desactivada.
+            </div>
+
+            <div th:if="${param.logout}"
+                 class="alert alert-success">
+                Has cerrado sesión correctamente.
+            </div>
+
+            <form th:action="@{/login}" method="post">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}"/>
+
+                <div class="mb-3">
+                    <label for="correo" class="form-label">
+                        Correo electrónico
+                    </label>
+
+                    <input type="email"
+                           class="form-control"
+                           id="correo"
+                           name="correo"
+                           placeholder="correo@ejemplo.com"
+                           required
+                           autofocus/>
+                </div>
+
+                <div class="mb-3">
+                    <label for="contrasena" class="form-label">
+                        Contraseña
+                    </label>
+
+                    <input type="password"
+                           class="form-control"
+                           id="contrasena"
+                           name="contrasena"
+                           placeholder="Ingrese su contraseña"
+                           required/>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        Ingresar
+                    </button>
+                </div>
+
+            </form>
+
+            <hr/>
+
+            <p class="text-center text-muted mb-0">
+                VetCare - Derechos Reservados 2026
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
