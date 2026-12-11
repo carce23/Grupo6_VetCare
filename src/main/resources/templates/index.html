@@ -35,6 +35,59 @@
                                    class="btn btn-primary">
                                     [[#{accion.verModulo}]]
                                 </a>
+                                <div class="col-md-6">
+
+                                    <div class="card h-100">
+
+                                        <div class="card-body text-center">
+
+                                            <h4 class="card-title">
+                                                [[#{plantilla.citas}]]
+                                            </h4>
+
+                                            <p class="card-text">
+                                                [[#{inicio.descripcionCitas}]]
+                                            </p>
+
+                                            <a th:href="@{/cita/listado}"
+                                               class="btn btn-primary">
+
+                                                [[#{accion.verModulo}]]
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <div class="card h-100">
+
+                                        <div class="card-body text-center">
+
+                                            <h4 class="card-title">
+                                                [[#{plantilla.historial}]]
+                                            </h4>
+
+                                            <p class="card-text">
+                                                [[#{inicio.descripcionHistorial}]]
+                                            </p>
+
+                                            <a th:href="@{/historial/listado}"
+                                               class="btn btn-primary">
+
+                                                [[#{accion.verModulo}]]
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
 
                             </div>
                         </div>
