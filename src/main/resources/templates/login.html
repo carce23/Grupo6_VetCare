@@ -1,84 +1,114 @@
-
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
 <head th:replace="~{general/fragmentos :: head}"></head>
+<body class="login-page">
 
-<body class="bg-light">
+    <main class="login-shell">
+        <div class="login-card">
 
-    <main class="container d-flex justify-content-center align-items-center"
-          style="min-height: 85vh;">
-
-        <div class="card shadow p-4" style="width: 100%; max-width: 430px;">
-
-            <div class="text-center mb-4">
-                <h1 class="fw-bold">VetCare</h1>
-                <p class="text-muted">
-                    Bienvenido a nuestra plataforma veterinaria
-                </p>
-            </div>
-
-            <h4 class="text-center mb-4">Iniciar sesión</h4>
-
-            <div th:if="${param.error}"
-                 class="alert alert-danger">
-                Correo o contraseña incorrectos, o cuenta desactivada.
-            </div>
-
-            <div th:if="${param.logout}"
-                 class="alert alert-success">
-                Has cerrado sesión correctamente.
-            </div>
-
-            <form th:action="@{/login}" method="post">
-
-                <input type="hidden"
-                       th:name="${_csrf.parameterName}"
-                       th:value="${_csrf.token}"/>
-
-                <div class="mb-3">
-                    <label for="correo" class="form-label">
-                        Correo electrónico
-                    </label>
-
-                    <input type="email"
-                           class="form-control"
-                           id="correo"
-                           name="correo"
-                           placeholder="correo@ejemplo.com"
-                           required
-                           autofocus/>
+            <!-- Panel informativo -->
+            <section class="login-intro">
+                <div class="intro-label">
+                    <span class="status-dot"></span>
+                    Plataforma veterinaria integral
                 </div>
 
-                <div class="mb-3">
-                    <label for="contrasena" class="form-label">
-                        Contraseña
-                    </label>
+                <div class="intro-content">
+                    <div class="pet-illustration">
+                        <img th:src="@{/images/vetcare-logo.png}"
+                             alt="Logo de VetCare">
+                    </div>
+                    
+                    <p class="eyebrow">Bienestar para ellos, tranquilidad para ti</p>
+                    <h1>Cuidamos a quienes <span>más amas.</span></h1>
+                    <p class="intro-description">
+                        Gestiona la información de tus mascotas y mantén su cuidado
+                        veterinario organizado en un solo lugar.
+                    </p>
 
-                    <input type="password"
-                           class="form-control"
-                           id="contrasena"
-                           name="contrasena"
-                           placeholder="Ingrese su contraseña"
-                           required/>
+                    <ul class="benefit-list">
+                        <li><span class="benefit-icon">✓</span> Información de tus mascotas</li>
+                        <li><span class="benefit-icon">✓</span> Gestión de citas veterinarias</li>
+                        <li><span class="benefit-icon">✓</span> Historial médico organizado</li>
+                    </ul>
                 </div>
 
-                <div class="d-grid mt-4">
-                    <button type="submit" class="btn btn-primary">
-                        Ingresar
-                    </button>
+                <div class="intro-footer">
+                    <span>VetCare</span>
+                    <span>Salud y amor animal</span>
+                </div>
+            </section>
+
+            <!-- Panel de inicio de sesión -->
+            <section class="login-form-panel">
+                <div class="login-form-content">
+                    <div class="brand-lockup">
+                        <div class="brand-mark">
+                            <img th:src="@{/images/vetcare-logo.png}"
+                                 alt="Logo VetCare">
+                        </div>                        
+                        <div>
+                            <div class="brand-name">Vet<span>Care</span></div>
+                            <div class="brand-caption">Salud & amor animal</div>
+                        </div>
+                    </div>
+
+                    <div class="form-heading">
+                        <h2>Bienvenido de nuevo</h2>
+                        <p>Ingresa tus datos para acceder a tu cuenta.</p>
+                    </div>
+
+                    <div th:if="${param.error}" class="login-alert login-alert-error" role="alert">
+                        Correo o contraseña incorrectos, o cuenta desactivada.
+                    </div>
+
+                    <div th:if="${param.logout}" class="login-alert login-alert-success" role="status">
+                        Has cerrado sesión correctamente.
+                    </div>
+
+                    <form th:action="@{/login}" method="post" class="login-form">
+                        <input type="hidden"
+                               th:name="${_csrf.parameterName}"
+                               th:value="${_csrf.token}"/>
+
+                        <div class="form-field">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email"
+                                   id="correo"
+                                   name="correo"
+                                   placeholder="ejemplo@correo.com"
+                                   autocomplete="username"
+                                   required
+                                   autofocus/>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="contrasena">Contraseña</label>
+                            <input type="password"
+                                   id="contrasena"
+                                   name="contrasena"
+                                   placeholder="Ingresa tu contraseña"
+                                   autocomplete="current-password"
+                                   required/>
+                        </div>
+
+                        <button type="submit" class="login-button">
+                            Iniciar sesión
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+
+                    <p class="login-note">
+                        Acceso seguro para usuarios, veterinarios y administradores.
+                    </p>
                 </div>
 
-            </form>
-
-            <hr/>
-
-            <p class="text-center text-muted mb-0">
-                VetCare - Derechos Reservados 2026
-            </p>
+                <footer class="login-footer">
+                    VetCare · Derechos Reservados 2026
+                </footer>
+            </section>
 
         </div>
-
     </main>
 
 </body>

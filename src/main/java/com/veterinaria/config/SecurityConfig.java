@@ -48,25 +48,13 @@ public class SecurityConfig {
                 "/images/**"
             ).permitAll()
 
-            //solo clientes
-            .requestMatchers("/mascota/**")
-                .hasRole("CLIENTE")                    
+            .requestMatchers("/cliente/**")
+                    .hasRole("CLIENTE")
 
-            //solo administradores
-            .requestMatchers("/usuario/**")
+            .requestMatchers("/usuario/**", "/producto/**")
                 .hasRole("ADMIN")
-            .requestMatchers("/producto/**")
-                .hasRole("ADMIN")
-                    
-                    
-            //administradores y veterinarios
-            .requestMatchers("/mascota/**")
-                .hasAnyRole("ADMIN", "VETERINARIO")
 
-            .requestMatchers("/cita/**")
-                .hasAnyRole("ADMIN", "VETERINARIO")
-
-            .requestMatchers("/historial/**")
+            .requestMatchers("/mascota/**", "/cita/**", "/historial/**")
                 .hasAnyRole("ADMIN", "VETERINARIO")
 
 
