@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body class="admin-page">
+
+<aside class="admin-sidebar">
+    <a class="admin-brand" th:href="@{/}">
+        <img th:src="@{/images/vetcare-logo.png}" alt="VetCare">
+        <span>Vet<span class="brand-accent">Care</span><small>Salud & amor animal</small></span>
+    </a>
+
+    <div class="admin-profile">
+        <div class="admin-avatar" th:text="${#strings.substring(#authentication.name, 0, 1).toUpperCase()}">A</div>
+        <div>
+            <strong sec:authentication="name">Administrador</strong>
+            <span><i></i> Administrador</span>
+        </div>
+    </div>
+
+    <nav class="admin-nav" aria-label="Menú administrativo">
+        <span class="admin-nav-label">MENÚ PRINCIPAL</span>
+        <a class="active" th:href="@{/}">
+            <span class="nav-symbol">🏠</span> Panel de control
+        </a>
+        <a th:href="@{/usuario/listado}">
+            <span class="nav-symbol">👩‍💻</span> Usuarios
+        </a>
+        <a th:href="@{/mascota/listado}">
+            <span class="nav-symbol">🐾</span> Mascotas
+        </a>
+        <a th:href="@{/cita/listado}">
+            <span class="nav-symbol">🩺</span> Citas
+        </a>
+        <a th:href="@{/historial/listado}">
+            <span class="nav-symbol">📚</span> Historial médico
+        </a>
+    </nav>
+
+    <div class="sidebar-status">
+        <span class="status-indicator"></span>
+        <strong>Sistema VetCare</strong>
+        <small>Panel administrativo</small>
+    </div>
+</aside>
+
+<div class="admin-main">
+    <header class="admin-topbar">
+        <div>
+            <p class="admin-kicker">ADMINISTRACIÓN</p>
+            <h1>Panel de control</h1>
+            <p class="admin-subtitle">Bienvenido Admin.</p>
+        </div>
+        <div class="topbar-actions">
+            <span class="admin-date" th:text="${#temporals.format(fechaActual, 'dd MMM yyyy')}">15 dic 2026</span>
+            <form th:action="@{/logout}" method="post">
+                <button class="admin-logout" type="submit">Cerrar sesión</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="admin-content">
+        <section class="admin-welcome">
+            <div>
+                <span class="welcome-pill">✦ Resumen general</span>
+                <h2>Sistema en orden, <span>revisa y cuida cada detalle.</span></h2>
+                <p>Consulta rápidamente la actividad y los registros de la clínica VetCare del día de hoy.</p>
+            </div>
+            <img th:src="@{/images/vetcare-logo.png}" alt="" aria-hidden="true">
+        </section>
+
+        <section class="admin-stats" aria-label="Resumen del sistema">
+            <article class="stat-card stat-users">
+                <div class="stat-top"><span>Usuarios registrados</span><span class="stat-icon">👩‍💻</span></div>
+                <strong th:text="${totalUsuarios}">0</strong>
+                <small>Registros en el sistema</small>
+                <a th:href="@{/usuario/listado}">Ver usuarios <span>🔍</span></a>
+            </article>
+            <article class="stat-card stat-pets">
+                <div class="stat-top"><span>Mascotas registradas</span><span class="stat-icon">🐾</span></div>
+                <strong th:text="${totalMascotas}">0</strong>
+                <small>Pacientes registrados</small>
+                <a th:href="@{/mascota/listado}">Ver mascotas <span>🔍</span></a>
+            </article>
+            <article class="stat-card stat-appointments">
+                <div class="stat-top"><span>Citas de hoy</span><span class="stat-icon">🩺</span></div>
+                <strong th:text="${totalCitasHoy}">0</strong>
+                <small>Citas para el día de hoy.</small>
+                <a th:href="@{/cita/listado}">Ver agenda <span>🔍</span></a>
+            </article>
+        </section>
+
+        <section class="admin-lower-grid">
+            <article class="admin-panel-card appointments-card">
+                <div class="panel-card-heading">
+                    <div>
+                        <h2>Citas de hoy</h2>
+                        <p>Agenda registrada para la fecha actual</p>
+                    </div>
+                    <a th:href="@{/cita/listado}" class="text-link">Ver todas 🔍</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th>Hora</th><th>Mascota</th><th>Veterinario</th><th>Estado</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="cita : ${citasHoy}">
+                                <td class="appointment-time"
+                                    th:text="${#temporals.format(cita.hora, 'HH:mm')}">09:30</td>
+                                <td>
+                                    <strong th:text="${cita.mascota.nombre}">Mascota</strong>
+                                    <small th:text="${cita.motivo}">Motivo</small>
+                                </td>
+                                <td th:text="${cita.veterinario.nombre}">Veterinario</td>
+                                <td><span class="appointment-status"
+                                          th:text="${cita.estado}"
+                                          th:classappend="${cita.estado == 'PENDIENTE'} ? ' status-pending' : ' status-other'">PENDIENTE</span></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(citasHoy)}">
+                                <td colspan="4" class="empty-state">No hay citas registradas para hoy.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <aside class="admin-panel-card shortcuts-card">
+                <div class="panel-card-heading">
+                    <div><h2>Accesos rápidos</h2><p>Ir a los módulos de gestión</p></div>
+                </div>
+                <a class="shortcut-link" th:href="@{/usuario/listado}">
+                    <span class="shortcut-icon shortcut-user">👩‍💻</span>
+                    <span><strong>Gestionar usuarios</strong><small>Consultar y administrar cuentas</small></span>
+                    <b>→</b>
+                </a>
+                <a class="shortcut-link" th:href="@{/mascota/listado}">
+                    <span class="shortcut-icon shortcut-pet">🐾</span>
+                    <span><strong>Gestionar mascotas</strong><small>Consultar expedientes de pacientes</small></span>
+                    <b>→</b>
+                </a>
+                <a class="shortcut-link" th:href="@{/cita/listado}">
+                    <span class="shortcut-icon shortcut-calendar">🩺</span>
+                    <span><strong>Administrar citas</strong><small>Revisar agenda y programaciones</small></span>
+                    <b>→</b>
+                </a>
+                <a class="shortcut-link" th:href="@{/historial/listado}">
+                    <span class="shortcut-icon shortcut-history">📚</span>
+                    <span><strong>Historial médico</strong><small>Consultar registros clínicos</small></span>
+                    <b>→</b>
+                </a>
+            </aside>
+        </section>
+
+        <footer class="admin-footer">VetCare · Plataforma de gestión veterinaria</footer>
+    </main>
+</div>
+</body>
+</html>
