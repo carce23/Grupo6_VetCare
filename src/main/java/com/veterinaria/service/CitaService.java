@@ -154,6 +154,7 @@ public class CitaService {
         citaRepository.saveAndFlush(nuevaCita);
     }
 
+
     @Transactional
     public void cancelar(Long idCita) {
 

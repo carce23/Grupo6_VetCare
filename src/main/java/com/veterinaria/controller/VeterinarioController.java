@@ -77,15 +77,19 @@ public class VeterinarioController {
         return "veterinario/portal";
     }
 
+
     @PostMapping("/historial/guardar")
     public String guardarHistorial(@Valid HistorialMedico historial,
             BindingResult bindingResult,
             @RequestParam(name = "idMascota", required = false) Long idMascota,
             @RequestParam(name = "idCita", required = false) Long idCita,
             Authentication authentication, RedirectAttributes redirect) {
+        String destino = idCita != null
+                ? "redirect:/veterinario/portal?vista=citas"
+                : "redirect:/veterinario/portal?vista=historiales";
         if (bindingResult.hasErrors()) {
             redirect.addFlashAttribute("errorPortal", "Revisa el diagnóstico y el tratamiento; son obligatorios y tienen un máximo de 255 caracteres.");
-            return "redirect:/veterinario/portal?vista=historiales";
+            return destino;
         }
         try {
             var veterinario = usuarioRepository.findByCorreo(authentication.getName())
@@ -106,6 +110,6 @@ public class VeterinarioController {
         } catch (IllegalArgumentException | IllegalStateException ex) {
             redirect.addFlashAttribute("errorPortal", "No fue posible guardar el historial. Verifica la mascota y la cita seleccionadas.");
         }
-        return "redirect:/veterinario/portal?vista=historiales";
+        return destino;
     }
 }
