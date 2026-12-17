@@ -1,20 +1,38 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
-    <head th:replace="~{general/fragmentos :: head}"></head>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/fragmentos :: pagina(
+      'historial',
+      'Historial médico',
+      'Consulta y administra los registros clínicos de las mascotas.',
+      ~{::contenido})}">
 
     <body>
 
-        <header th:replace="~{general/fragmentos :: header}"></header>
+    <th:block th:fragment="contenido">
 
-        <section th:replace="~{historial/fragmentos :: agregar}"></section>
+        <div class="module-appointment-actions">
 
-        <section th:replace="~{historial/fragmentos :: consultar}"></section>
+            <section th:replace="~{historial/fragmentos :: agregar}">
+            </section>
 
-        <section th:replace="~{historial/fragmentos :: listado}"></section>
+        </div>
 
-        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+        <div class="module-filter">
 
-    </body>
+            <section th:replace="~{historial/fragmentos :: consultar}">
+            </section>
+
+        </div>
+
+        <div class="module-records">
+
+            <section th:replace="~{historial/fragmentos :: listado}">
+            </section>
+
+        </div>
+
+    </th:block>
+
+</body>
 
 </html>

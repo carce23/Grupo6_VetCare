@@ -1,17 +1,27 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
-    <head th:replace="~{general/fragmentos :: head}"></head>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/fragmentos :: pagina(
+      'usuarios',
+      'Gestión de usuarios',
+      'Consulta y administra las cuentas del sistema.',
+      ~{::contenido})}">
 
     <body>
 
-        <header th:replace="~{general/fragmentos :: header}"></header>
+    <th:block th:fragment="contenido">
 
-        <section th:replace="~{usuario/fragmentos :: formulario}"></section>
+        <div class="module-users">
 
-        <section th:replace="~{usuario/fragmentos :: listado}"></section>
+            <section th:replace="~{usuario/fragmentos :: formulario}">
+            </section>
 
-        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+            <section th:replace="~{usuario/fragmentos :: listado}">
+            </section>
 
-    </body>
+        </div>
+
+    </th:block>
+
+</body>
+
 </html>

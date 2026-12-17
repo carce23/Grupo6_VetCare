@@ -493,3 +493,487 @@
     max-width: 1440px;
     margin: 0 auto;
 }
+
+/* ==================================================
+   ESTILOS GENERALES DE LOS MODULOS, para usar con los diferentes usuarios con los persmisos respectivos
+   ================================================== */
+
+.vetcare-modulo {
+    color: var(--admin-dark);
+}
+
+.vetcare-modulo .container,
+.vetcare-modulo .container-fluid {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.vetcare-modulo h2 {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.vetcare-modulo h4,
+.vetcare-modulo h5 {
+    font-weight: 750;
+}
+
+
+/* Tarjetas */
+
+.vetcare-modulo .card {
+    background: #ffffff;
+    border: 1px solid #e9edef;
+    border-radius: 19px;
+    box-shadow: 0 8px 25px rgba(30, 41, 59, .035);
+}
+
+.vetcare-modulo .card-header {
+    padding: 18px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f1;
+    border-radius: 19px 19px 0 0;
+}
+
+.vetcare-modulo .card-header h4,
+.vetcare-modulo .card-header h5 {
+    margin-bottom: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.vetcare-modulo .card-body {
+    padding: 20px;
+}
+
+
+/* Tablas */
+
+.vetcare-modulo .table-responsive {
+    background: #ffffff;
+    border-radius: 14px;
+}
+
+.vetcare-modulo .table {
+    --bs-table-bg: #ffffff;
+    --bs-table-color: #526071;
+    --bs-table-striped-bg: #f8faf9;
+    --bs-table-striped-color: #526071;
+    --bs-table-hover-bg: var(--admin-teal-light);
+    --bs-table-hover-color: var(--admin-teal-dark);
+    --bs-table-border-color: #edf0f1;
+
+    margin-bottom: 0;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.vetcare-modulo .table thead,
+.vetcare-modulo .table-dark {
+    --bs-table-bg: #f5f8f8;
+    --bs-table-color: #64748B;
+    --bs-table-border-color: #edf0f1;
+}
+
+.vetcare-modulo .table th {
+    padding: 14px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.vetcare-modulo .table td {
+    padding: 14px 12px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.vetcare-modulo .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* Botones */
+
+.vetcare-modulo .btn {
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vetcare-modulo .btn-primary,
+.vetcare-modulo .btn-success {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: var(--admin-teal);
+    --bs-btn-border-color: var(--admin-teal);
+
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--admin-teal-dark);
+    --bs-btn-hover-border-color: var(--admin-teal-dark);
+
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--admin-teal-dark);
+    --bs-btn-active-border-color: var(--admin-teal-dark);
+
+    --bs-btn-disabled-color: #ffffff;
+    --bs-btn-disabled-bg: var(--admin-teal);
+    --bs-btn-disabled-border-color: var(--admin-teal);
+
+    --bs-btn-focus-shadow-rgb: 43, 122, 120;
+
+    padding: 10px 16px;
+}
+
+
+/* Botones de edicion */
+
+.vetcare-modulo .btn-warning {
+    --bs-btn-color: var(--admin-teal-dark);
+    --bs-btn-bg: var(--admin-teal-light);
+    --bs-btn-border-color: #cfe5e4;
+
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--admin-teal);
+    --bs-btn-hover-border-color: var(--admin-teal);
+
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--admin-teal-dark);
+    --bs-btn-active-border-color: var(--admin-teal-dark);
+
+    --bs-btn-focus-shadow-rgb: 43, 122, 120;
+}
+
+
+/* Botones de eliminacion y cancelacion */
+
+.vetcare-modulo .btn-danger {
+    --bs-btn-color: #B94F6C;
+    --bs-btn-bg: #fff4f6;
+    --bs-btn-border-color: #f3d4dc;
+
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #B94F6C;
+    --bs-btn-hover-border-color: #B94F6C;
+
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #9E405A;
+    --bs-btn-active-border-color: #9E405A;
+
+    --bs-btn-focus-shadow-rgb: 185, 79, 108;
+}
+
+
+/* Botones secundarios */
+
+.vetcare-modulo .btn-secondary {
+    --bs-btn-color: #64748B;
+    --bs-btn-bg: #f1f5f9;
+    --bs-btn-border-color: #e2e8f0;
+
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: #64748B;
+    --bs-btn-hover-border-color: #64748B;
+
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: #526071;
+    --bs-btn-active-border-color: #526071;
+}
+
+
+/* Estados de los registros */
+
+.vetcare-modulo .badge {
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.vetcare-modulo .badge.bg-success {
+    background: var(--admin-teal-light) !important;
+    color: var(--admin-teal-dark) !important;
+}
+
+.vetcare-modulo .badge.bg-warning {
+    background: #FEF3C7 !important;
+    color: #9A6700 !important;
+}
+
+.vetcare-modulo .badge.bg-danger {
+    background: #FCEEF3 !important;
+    color: #B94F6C !important;
+}
+
+.vetcare-modulo .badge.bg-secondary {
+    background: #f1f5f9 !important;
+    color: #64748B !important;
+}
+
+
+/* Formularios */
+
+.vetcare-modulo label {
+    color: var(--admin-dark);
+    font-size: 13px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.vetcare-modulo .form-control,
+.vetcare-modulo .form-select {
+    border: 1px solid #dfe7e8;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 13px;
+    color: var(--admin-dark);
+}
+
+.vetcare-modulo .form-select {
+    padding-right: 36px;
+}
+
+.vetcare-modulo .form-control:focus,
+.vetcare-modulo .form-select:focus {
+    border-color: var(--admin-teal);
+    box-shadow: 0 0 0 3px rgba(43, 122, 120, .12);
+}
+
+.vetcare-modulo .form-check-input:checked {
+    background-color: var(--admin-teal);
+    border-color: var(--admin-teal);
+}
+
+.vetcare-modulo textarea {
+    resize: vertical;
+}
+
+
+/* Ventanas modales */
+
+.vetcare-modulo .modal-content {
+    border: 1px solid #e9edef;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(30, 41, 59, .12);
+}
+
+.vetcare-modulo .modal-header {
+    background: linear-gradient(
+        110deg,
+        #E8F4F4,
+        #F3F8F8,
+        #FCEEF3
+    ) !important;
+
+    color: var(--admin-dark) !important;
+    border-bottom: 1px solid #edf0f1;
+    padding: 20px;
+}
+
+.vetcare-modulo .modal-header.bg-warning {
+    background: #FEF3C7 !important;
+    color: #9A6700 !important;
+}
+
+.vetcare-modulo .modal-title {
+    color: inherit;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.vetcare-modulo .modal-body {
+    padding: 24px;
+}
+
+.vetcare-modulo .modal-footer {
+    border-top: 1px solid #edf0f1;
+    padding: 16px 24px;
+}
+
+
+/* Mensajes y notificaciones */
+
+.vetcare-modulo .alert {
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.vetcare-modulo .alert-info {
+    background: var(--admin-teal-light);
+    border-color: #cfe5e4;
+    color: var(--admin-teal-dark);
+}
+
+.vetcare-modulo .alert-success {
+    background: #edf8f2;
+    border-color: #cdebd9;
+    color: #28754e;
+}
+
+.vetcare-modulo .alert-danger {
+    background: #fff4f6;
+    border-color: #f3d4dc;
+    color: #B94F6C;
+}
+
+.vetcare-modulo .alert-warning {
+    background: #FEF3C7;
+    border-color: #f6e4ac;
+    color: #9A6700;
+}
+
+
+/* ==================================================
+   MODULOS
+   ================================================== */
+
+/* Listado de usuarios */
+
+.vetcare-modulo .module-users .table-responsive {
+    padding: 20px;
+    border: 1px solid #e9edef;
+    border-radius: 19px;
+    box-shadow: 0 8px 25px rgba(30, 41, 59, .035);
+}
+
+.vetcare-modulo .module-users > section:first-child > .container {
+    margin-top: 0 !important;
+}
+
+
+/* Acciones de citas y atenciones medicas */
+
+.vetcare-modulo .module-appointment-actions .row.bg-light {
+    background: transparent !important;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+}
+
+.vetcare-modulo .module-appointment-actions .row.bg-light > .col-md-1 {
+    display: none;
+}
+
+.vetcare-modulo .module-appointment-actions .row.bg-light > .col-md-10 {
+    width: 100%;
+    padding: 0;
+}
+
+
+/* Filtros de consulta */
+
+.vetcare-modulo .module-filter .container-fluid {
+    padding: 0 !important;
+}
+
+
+/* Listados y contadores */
+
+.vetcare-modulo .module-records > section {
+    padding: 0 !important;
+}
+
+.vetcare-modulo .module-records > section > .row {
+    flex-direction: column-reverse;
+    gap: 15px;
+    margin: 0;
+    padding: 0 !important;
+}
+
+.vetcare-modulo .module-records .col-md-9,
+.vetcare-modulo .module-records .col-md-3 {
+    width: 100%;
+    padding: 0;
+}
+
+.vetcare-modulo .module-records .card.bg-success {
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-bottom: 0 !important;
+    background: #ffffff !important;
+    color: var(--admin-dark) !important;
+    border: 1px solid #e9edef;
+    border-radius: 12px;
+}
+
+.vetcare-modulo .module-records .card.bg-success .card-body {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 18px;
+}
+
+.vetcare-modulo .module-records .card.bg-success h3 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--admin-muted);
+}
+
+.vetcare-modulo .module-records .card.bg-success h4 {
+    margin: 0;
+    font-size: 24px !important;
+    font-weight: 850;
+    color: var(--admin-teal);
+}
+
+
+/* Pie de pagina */
+
+.vetcare-modulo .admin-footer {
+    padding-top: 30px;
+}
+
+
+/* ==================================================
+   DISENO ADAPTABLE
+   ================================================== */
+
+@media (max-width: 1050px) {
+
+    .vetcare-modulos .admin-sidebar {
+        flex: 0 0 225px;
+        width: 225px;
+        min-width: 225px;
+    }
+
+    .vetcare-modulos .admin-main {
+        width: calc(100% - 225px);
+    }
+}
+
+@media (max-width: 760px) {
+
+    .admin-page.vetcare-modulos {
+        display: block;
+    }
+
+    .vetcare-modulos .admin-sidebar {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+    }
+
+    .vetcare-modulos .admin-main {
+        width: 100%;
+    }
+
+    .vetcare-modulo .card-body {
+        padding: 15px;
+    }
+
+    .vetcare-modulo .table {
+        min-width: 600px;
+    }
+
+    .vetcare-modulo .modal-body {
+        padding: 18px;
+    }
+
+    .vetcare-modulo .module-users .table-responsive {
+        padding: 12px;
+    }
+}
