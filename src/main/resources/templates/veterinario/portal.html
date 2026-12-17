@@ -5,8 +5,18 @@
 <div class="vet-portal">
     <aside class="vet-sidebar">
         <div>
-            <div class="vet-brand"><div class="vet-logo">🐾</div><div><strong>VetCare</strong><small>SALUD &amp; AMOR ANIMAL</small></div></div>
-            <div class="vet-profile"><strong th:text="${veterinario.nombre}">Veterinario</strong><span>● Portal Veterinario</span></div>
+    <a class="vet-brand" th:href="@{/}">
+        <img th:src="@{/images/vetcare-logo.png}" alt="VetCare">
+        <span>Vet<span class="brand-accent">Care</span><small>Salud & amor animal</small></span>
+    </a>
+            
+    <div class="vet-profile">
+        <div class="vet-avatar" th:text="${#strings.substring(#authentication.name, 0, 1).toUpperCase()}">A</div>
+        <div>
+            <strong sec:authentication="name">Veterinario</strong>
+            <span><i></i> Veterinario</span>
+        </div>
+    </div>            
             <div class="vet-menu-label">GESTIÓN CLÍNICA</div>
             <nav class="vet-nav">
                 <a th:href="@{/veterinario/portal(vista='citas')}" th:classappend="${vista == 'citas'} ? 'active' : ''">🗓️ Agenda de citas</a>
