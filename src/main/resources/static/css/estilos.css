@@ -275,6 +275,35 @@
     .login-form-panel { padding: 35px 22px 20px; }
 }
 
+.login-form button.login-button {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 5px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 13px;
+    background-color: #2B7A78 !important;
+    color: #ffffff !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 9px 20px rgba(43, 122, 120, .2);
+}
+
+.login-form button.login-button:hover {
+    background-color: #1E5B59 !important;
+}
+
+.login-form button.login-button span {
+    color: #ffffff !important;
+    font-size: 19px;
+}
+
 
 //panel para el admin de vetcare
 .admin-page {
