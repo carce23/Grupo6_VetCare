@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="pagina(activo, titulo, descripcion, contenido)">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body th:with="esAdmin=${#authorization.expression('hasRole(''ADMIN'')')}"
+          th:class="${esAdmin} ? 'admin-page vetcare-modulos' : 'bg-light'">
+
+        <!-- Menu lateral -->
+        <aside class="admin-sidebar" th:if="${esAdmin}">
+
+            <a class="admin-brand" th:href="@{/}">
+
+                <img th:src="@{/images/vetcare-logo.png}"
+                     alt="VetCare">
+
+                <span>
+                    Vet<span class="brand-accent">Care</span>
+                    <small>Salud &amp; amor animal</small>
+                </span>
+
+            </a>
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar"
+                     th:text="${#strings.substring(
+                     #authentication.name, 0, 1).toUpperCase()}">
+                    A
+                </div>
+
+                <div>
+
+                    <strong sec:authentication="name">
+                        Administrador
+                    </strong>
+
+                    <span><i></i> Administrador</span>
+
+                </div>
+
+            </div>
+
+            <nav class="admin-nav"
+                 aria-label="Menú administrativo">
+
+                <span class="admin-nav-label">
+                    MENÚ PRINCIPAL
+                </span>
+
+                <a th:href="@{/}"
+                   th:classappend="${activo == 'inicio'} ? 'active' : ''">
+
+                    <span class="nav-symbol">🏠</span>
+                    Panel de control
+
+                </a>
+
+                <a th:href="@{/usuario/listado}"
+                   th:classappend="${activo == 'usuarios'} ? 'active' : ''">
+
+                    <span class="nav-symbol">👩‍💻</span>
+                    Usuarios
+
+                </a>
+
+                <a th:href="@{/mascota/listado}"
+                   th:classappend="${activo == 'mascotas'} ? 'active' : ''">
+
+                    <span class="nav-symbol">🐾</span>
+                    Mascotas
+
+                </a>
+
+                <a th:href="@{/cita/listado}"
+                   th:classappend="${activo == 'citas'} ? 'active' : ''">
+
+                    <span class="nav-symbol">🩺</span>
+                    Citas
+
+                </a>
+
+                <a th:href="@{/historial/listado}"
+                   th:classappend="${activo == 'historial'} ? 'active' : ''">
+
+                    <span class="nav-symbol">📚</span>
+                    Historial médico
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-status">
+
+                <span class="status-indicator"></span>
+
+                <strong>Sistema VetCare</strong>
+
+                <small>Panel administrativo</small>
+
+            </div>
+
+        </aside>
+
+        <div th:class="${esAdmin} ? 'admin-main' : ''">
+
+            <!-- Barra superior -->
+            <header class="admin-topbar"
+                    th:if="${esAdmin}">
+
+                <div>
+
+                    <p class="admin-kicker">
+                        ADMINISTRACIÓN
+                    </p>
+
+                    <h1 th:text="${titulo}"></h1>
+
+                    <p class="admin-subtitle"
+                       th:text="${descripcion}">
+                    </p>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <span class="admin-date"
+                          th:text="${#temporals.format(
+                          #temporals.createToday(), 'dd MMM yyyy')}">
+                    </span>
+
+                    <form th:action="@{/logout}" method="post">
+
+                        <button class="admin-logout"
+                                type="submit">
+
+                            Cerrar sesión
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </header>
+
+            <th:block th:unless="${esAdmin}">
+
+                <header th:replace="~{general/fragmentos :: header}">
+                </header>
+
+            </th:block>
+
+            <!-- Contenido del modulo -->
+            <main th:class="${esAdmin}
+                  ? 'admin-content vetcare-modulo'
+                  : ''">
+
+                <th:block th:replace="${contenido}">
+                </th:block>
+
+                <footer class="admin-footer"
+                        th:if="${esAdmin}">
+
+                    VetCare · Plataforma de gestión veterinaria
+
+                </footer>
+
+            </main>
+
+            <th:block th:unless="${esAdmin}">
+
+                <footer th:replace="~{general/fragmentos :: footer}">
+                </footer>
+
+            </th:block>
+
+        </div>
+
+    </body>
+
+</html>
