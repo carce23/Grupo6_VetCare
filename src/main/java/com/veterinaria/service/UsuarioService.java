@@ -1,4 +1,3 @@
-
 package com.veterinaria.service;
 
 import com.veterinaria.domain.Usuario;
@@ -16,9 +15,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
-    
-    private final BCryptPasswordEncoder passwordEncoder =
-        new BCryptPasswordEncoder();
+
+    private final BCryptPasswordEncoder passwordEncoder
+            = new BCryptPasswordEncoder();
 
     @Transactional(readOnly = true)
     public List<Usuario> getUsuarios() {
@@ -30,13 +29,18 @@ public class UsuarioService {
         return usuarioRepository.findById(idUsuario);
     }
 
+    @Transactional(readOnly = true)
+    public Optional<Usuario> getUsuarioPorCorreo(String correo) {
+        return usuarioRepository.findByCorreo(correo);
+    }
+
     @Transactional
     public void save(Usuario usuario) {
 
         if (usuario.getIdUsuario() == null) {
             usuario.setContrasena(
-                    passwordEncoder.encode(usuario.getContrasena())
-            );
+                    passwordEncoder.encode(usuario.getContrasena()));
+
             usuarioRepository.saveAndFlush(usuario);
         } else {
 

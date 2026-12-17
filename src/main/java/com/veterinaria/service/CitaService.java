@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,7 +38,18 @@ public class CitaService {
 
     @Transactional(readOnly = true)
     public List<Cita> getCitasPorVeterinario(Long idVeterinario) {
-        return citaRepository.findByVeterinario_IdUsuarioOrderByFechaAscHoraAsc(idVeterinario);
+
+        return citaRepository
+                .findByVeterinario_IdUsuarioOrderByFechaAscHoraAsc(
+                        idVeterinario);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Cita> getCitasPorCliente(Long idCliente) {
+
+        return citaRepository
+                .findByMascota_IdClienteOrderByFechaAscHoraAsc(
+                        idCliente);
     }
 
     @Transactional(readOnly = true)
@@ -55,7 +67,7 @@ public class CitaService {
                 .findByEstadoOrderByFechaAscHoraAsc("PENDIENTE")
                 .stream()
                 .filter(c -> !LocalDateTime.of(
-                        c.getFecha(), c.getHora()).isAfter(ahora))
+                c.getFecha(), c.getHora()).isAfter(ahora))
                 .toList();
     }
 
@@ -75,7 +87,8 @@ public class CitaService {
     }
 
     @Transactional
-    public void save(Cita cita, Long idMascota, Long idVeterinario) {
+    public void save(Cita cita, Long idMascota,
+            Long idVeterinario) {
 
         if (cita.getFecha() == null || cita.getHora() == null) {
 
@@ -100,10 +113,12 @@ public class CitaService {
 
         if (idVeterinario == null) {
 
-            throw new IllegalArgumentException("cita.errorVeterinario");
+            throw new IllegalArgumentException(
+                    "cita.errorVeterinario");
         }
 
-        if (cita.getMotivo() == null || cita.getMotivo().isBlank()
+        if (cita.getMotivo() == null
+                || cita.getMotivo().isBlank()
                 || cita.getMotivo().length() > 255) {
 
             throw new IllegalArgumentException("cita.errorDatos");
@@ -111,11 +126,12 @@ public class CitaService {
 
         Mascota mascota = mascotaRepository.findById(idMascota)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "cita.errorMascota"));
+                "cita.errorMascota"));
 
-        Usuario veterinario = usuarioRepository.findById(idVeterinario)
+        Usuario veterinario = usuarioRepository
+                .findById(idVeterinario)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "cita.errorVeterinario"));
+                "cita.errorVeterinario"));
 
         if (!"VETERINARIO".equals(veterinario.getRol())
                 || !veterinario.isEstado()) {
@@ -129,8 +145,7 @@ public class CitaService {
                         idVeterinario, cita.getFecha(),
                         hora, "PENDIENTE")) {
 
-            throw new IllegalArgumentException(
-                    "cita.errorHorario");
+            throw new IllegalArgumentException("cita.errorHorario");
         }
 
         if (citaRepository
@@ -154,13 +169,12 @@ public class CitaService {
         citaRepository.saveAndFlush(nuevaCita);
     }
 
-
     @Transactional
     public void cancelar(Long idCita) {
 
         Cita cita = citaRepository.findById(idCita)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "cita.error01"));
+                "cita.error01"));
 
         if (!"PENDIENTE".equals(cita.getEstado())) {
 
@@ -171,5 +185,34 @@ public class CitaService {
         cita.setEstado("CANCELADA");
 
         citaRepository.saveAndFlush(cita);
+    }
+
+    @Transactional
+    public void guardarCitaCliente(Cita cita,
+            Long idMascota, Long idVeterinario,
+            Long idCliente) {
+
+        if (idMascota == null) {
+
+            throw new IllegalArgumentException("cita.errorMascota");
+        }
+
+        mascotaRepository
+                .findByIdMascotaAndIdCliente(idMascota, idCliente)
+                .orElseThrow(() -> new AccessDeniedException(
+                "No tiene acceso a esta mascota."));
+
+        save(cita, idMascota, idVeterinario);
+    }
+
+    @Transactional
+    public void cancelarCitaCliente(Long idCita, Long idCliente) {
+
+        citaRepository
+                .findByIdCitaAndMascota_IdCliente(idCita, idCliente)
+                .orElseThrow(() -> new AccessDeniedException(
+                "No tiene acceso a esta cita."));
+
+        cancelar(idCita);
     }
 }

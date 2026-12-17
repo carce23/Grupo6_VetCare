@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <div class="vet-portal">
+
+            <!-- Menu lateral -->
+            <aside class="vet-sidebar">
+
+                <div>
+
+                    <a class="vet-brand" th:href="@{/}">
+
+                        <img th:src="@{/images/vetcare-logo.png}"
+                             alt="VetCare">
+
+                        <span>
+                            Vet<span class="brand-accent">Care</span>
+                            <small>Salud &amp; amor animal</small>
+                        </span>
+
+                    </a>
+
+                    <div class="vet-profile">
+
+                        <div class="vet-avatar"
+                             th:text="${#strings.substring(
+                             cliente.correo, 0, 1).toUpperCase()}">
+                            C
+                        </div>
+
+                        <div>
+
+                            <strong sec:authentication="name">
+                                Cliente
+                            </strong>
+
+                            <span><i></i> Cliente</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="vet-menu-label">
+                        MENÚ PRINCIPAL
+                    </div>
+
+                    <nav class="vet-nav">
+
+                        <a th:href="@{/cliente/portal(vista='mascotas')}"
+                           th:classappend="${vista == 'mascotas'}
+                           ? 'active' : ''">
+
+                            🐾 Mis mascotas
+
+                        </a>
+
+                        <a th:href="@{/cliente/portal(vista='citas')}"
+                           th:classappend="${vista == 'citas'}
+                           ? 'active' : ''">
+
+                            🗓️ Mis citas
+
+                        </a>
+
+                        <a th:href="@{/cliente/portal(vista='historiales')}"
+                           th:classappend="${vista == 'historiales'}
+                           ? 'active' : ''">
+
+                            📋 Historial médico
+
+                        </a>
+
+                    </nav>
+
+                </div>
+
+                <div class="vet-side-note">
+
+                    <strong>Mi espacio VetCare</strong>
+
+                    Consulta la información de tus mascotas y
+                    organiza sus citas veterinarias.
+
+                </div>
+
+            </aside>
+
+            <div class="vet-main">
+
+                <!-- Barra superior -->
+                <header class="vet-topbar">
+
+                    <div>
+
+                        <p class="vet-kicker">
+                            PORTAL DEL CLIENTE
+                        </p>
+
+                        <h1 th:text="${vista == 'mascotas'
+                            ? 'Mis mascotas'
+                            : (vista == 'citas'
+                            ? 'Mis citas' : 'Historial médico')}">
+                        </h1>
+
+                        <p class="vet-subtitle"
+                           th:text="${vista == 'mascotas'
+                           ? 'Consulta la información de tus mascotas.'
+                           : (vista == 'citas'
+                           ? 'Agenda y consulta tus citas veterinarias.'
+                           : 'Consulta los registros médicos de tus mascotas.')}">
+                        </p>
+
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+
+                        <span class="vet-date"
+                              th:text="${#temporals.format(
+                              hoy, 'dd MMM yyyy')}">
+                        </span>
+
+                        <form th:action="@{/logout}" method="post">
+
+                            <button class="vet-btn"
+                                    type="submit"
+                                    style="background:#fff1f2;
+                                    color:#be4562;
+                                    border:1px solid #f5d3dc">
+
+                                Cerrar sesión
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </header>
+
+                <main class="vet-content">
+
+                    <!-- Mensajes -->
+                    <div th:if="${exitoPortal}"
+                         class="vet-alert alert alert-success"
+                         th:text="${exitoPortal}">
+                    </div>
+
+                    <div th:if="${errorPortal}"
+                         class="vet-alert alert alert-danger"
+                         th:text="${errorPortal}">
+                    </div>
+
+                    <!-- Mis mascotas -->
+                    <section th:if="${vista == 'mascotas'}">
+
+                        <div class="vet-panel">
+
+                            <div class="vet-panel-head">
+
+                                <h2>Mis mascotas</h2>
+
+                                <span class="text-muted small"
+                                      th:text="${totalMascotas
+                                      + ' mascotas registradas'}">
+                                </span>
+
+                            </div>
+
+                            <div class="vet-card-grid"
+                                 th:if="${!mascotas.isEmpty()}">
+
+                                <article class="vet-pet-card"
+                                         th:each="m : ${mascotas}">
+
+                                    <div style="font-size:24px;
+                                         margin-bottom:9px"
+                                         th:text="${m.especie != null
+                                         and #strings.toLowerCase(m.especie)
+                                         .contains('gato') ? '🐱'
+                                         : (m.especie != null
+                                         and #strings.toLowerCase(m.especie)
+                                         .contains('perro') ? '🐶' : '🐾')}">
+                                    </div>
+
+                                    <h3 th:text="${m.nombre}">
+                                    </h3>
+
+                                    <p th:text="${m.especie
+                                       + (m.raza != null
+                                       ? ' · ' + m.raza : '')}">
+                                    </p>
+
+                                    <p th:text="${'Edad: '
+                                       + (m.edad != null
+                                       ? m.edad + ' años' : 'No indicada')}">
+                                    </p>
+
+                                    <div class="d-flex flex-wrap gap-2 mt-3">
+
+                                        <a class="vet-btn"
+                                           th:href="@{/cliente/portal(
+                                           vista='citas',
+                                           idMascota=${m.idMascota})}">
+
+                                            [[#{cita.agregar}]]
+
+                                        </a>
+
+                                        <a class="vet-btn vet-btn-light"
+                                           th:href="@{/cliente/portal(
+                                           vista='historiales',
+                                           idMascota=${m.idMascota})}">
+
+                                            [[#{cliente.verHistorial}]]
+
+                                        </a>
+
+                                    </div>
+
+                                </article>
+
+                            </div>
+
+                            <div class="vet-empty"
+                                 th:if="${mascotas.isEmpty()}">
+
+                                [[#{cliente.sinMascotas}]]
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Mis citas -->
+                    <section th:if="${vista == 'citas'}">
+
+                        <div class="vet-panel mb-4">
+
+                            <div class="vet-panel-head">
+
+                                <h2>[[#{cita.agregar}]]</h2>
+
+                            </div>
+
+                            <div class="alert alert-info"
+                                 th:if="${mascotas.isEmpty()}">
+
+                                [[#{cliente.sinMascotasCita}]]
+
+                            </div>
+
+                            <div class="alert alert-info"
+                                 th:if="${veterinarios.isEmpty()}">
+
+                                [[#{cliente.sinVeterinarios}]]
+
+                            </div>
+
+                            <form th:action="@{/cliente/cita/guardar}"
+                                  method="post"
+                                  class="vet-form-grid"
+                                  th:if="${!mascotas.isEmpty()
+                                  and !veterinarios.isEmpty()}">
+
+                                <div>
+
+                                    <label for="idMascota">
+                                        [[#{cita.mascota}]]
+                                    </label>
+
+                                    <select id="idMascota"
+                                            name="idMascota"
+                                            required>
+
+                                        <option value="">
+                                            [[#{cita.seleccionarMascota}]]
+                                        </option>
+
+                                        <option th:each="m : ${mascotas}"
+                                                th:value="${m.idMascota}"
+                                                th:selected="${idMascota
+                                                == m.idMascota}"
+                                                th:text="${m.nombre}">
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div>
+
+                                    <label for="idVeterinario">
+                                        [[#{cita.veterinario}]]
+                                    </label>
+
+                                    <select id="idVeterinario"
+                                            name="idVeterinario"
+                                            required>
+
+                                        <option value="">
+                                            [[#{cita.seleccionarVeterinario}]]
+                                        </option>
+
+                                        <option th:each="v : ${veterinarios}"
+                                                th:value="${v.idUsuario}"
+                                                th:text="${v.nombre}">
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div>
+
+                                    <label for="fecha">
+                                        [[#{cita.fecha}]]
+                                    </label>
+
+                                    <input type="date"
+                                           id="fecha"
+                                           name="fecha"
+                                           th:min="${hoy}"
+                                           required>
+
+                                </div>
+
+                                <div>
+
+                                    <label for="hora">
+                                        [[#{cita.hora}]]
+                                    </label>
+
+                                    <input type="time"
+                                           id="hora"
+                                           name="hora"
+                                           required>
+
+                                </div>
+
+                                <div class="full">
+
+                                    <label for="motivo">
+                                        [[#{cita.motivo}]]
+                                    </label>
+
+                                    <textarea id="motivo"
+                                              name="motivo"
+                                              rows="3"
+                                              maxlength="255"
+                                              required></textarea>
+
+                                </div>
+
+                                <div class="full">
+
+                                    <button class="vet-btn"
+                                            type="submit">
+
+                                        [[#{cita.agregar}]]
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                        <!-- Listado de citas -->
+                        <div class="vet-panel">
+
+                            <div class="vet-panel-head">
+
+                                <h2>Mis citas médicas</h2>
+
+                                <span class="text-muted small"
+                                      th:text="${totalCitas + ' citas'}">
+                                </span>
+
+                            </div>
+
+                            <div class="table-responsive"
+                                 th:if="${!citas.isEmpty()}">
+
+                                <table class="vet-table">
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>[[#{cita.mascota}]]</th>
+                                            <th>[[#{cita.veterinario}]]</th>
+                                            <th>[[#{cita.fecha}]]</th>
+                                            <th>[[#{cita.hora}]]</th>
+                                            <th>[[#{cita.motivo}]]</th>
+                                            <th>[[#{cita.estado}]]</th>
+                                            <th>[[#{accion.acciones}]]</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr th:each="c : ${citas}">
+
+                                            <td>
+
+                                                <strong th:text="${c.mascota.nombre}">
+                                                </strong>
+
+                                                <div class="text-muted"
+                                                     style="font-size:10px"
+                                                     th:text="${c.mascota.especie}">
+                                                </div>
+
+                                            </td>
+
+                                            <td th:text="${c.veterinario != null
+                                                ? c.veterinario.nombre
+                                                : 'No indicado'}">
+                                            </td>
+
+                                            <td th:text="${c.fecha != null
+                                                ? #temporals.format(
+                                                c.fecha, 'dd/MM/yyyy') : '-'}">
+                                            </td>
+
+                                            <td th:text="${c.hora != null
+                                                ? #temporals.format(
+                                                c.hora, 'HH:mm') : '-'}">
+                                            </td>
+
+                                            <td th:text="${c.motivo}">
+                                            </td>
+
+                                            <td>
+
+                                                <span class="vet-pill"
+                                                      th:classappend="${c.estado
+                                                      == 'ATENDIDA' ? ' atendida'
+                                                      : (c.estado == 'CANCELADA'
+                                                      ? ' cancelada' : '')}"
+                                                      th:text="${c.estado}">
+                                                </span>
+
+                                            </td>
+
+                                            <td>
+
+                                                <button th:if="${c.estado
+                                                        == 'PENDIENTE'}"
+                                                        type="button"
+                                                        class="vet-btn"
+                                                        style="background:#fff1f2;
+                                                        color:#be4562;
+                                                        white-space:nowrap"
+                                                        data-bs-toggle="modal"
+                                                        th:attr="data-bs-target=${'#modalCancelar-' + c.idCita}">
+
+                                                    [[#{cita.cancelar}]]
+
+                                                </button>
+
+                                                <a th:if="${c.estado
+                                                   == 'ATENDIDA'}"
+                                                   class="vet-btn vet-btn-light"
+                                                   th:href="@{/cliente/portal(
+                                                   vista='historiales',
+                                                   idMascota=${c.mascota.idMascota})}">
+
+                                                    [[#{cliente.verHistorial}]]
+
+                                                </a>
+
+                                                <span th:if="${c.estado
+                                                      == 'CANCELADA'}"
+                                                      class="text-muted small">
+
+                                                    Cita cancelada
+
+                                                </span>
+
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <div class="vet-empty"
+                                 th:if="${citas.isEmpty()}">
+
+                                [[#{cliente.sinCitas}]]
+
+                            </div>
+
+                        </div>
+
+                        <!-- Confirmacion de cancelacion -->
+                        <th:block th:each="c : ${citas}">
+
+                            <div th:if="${c.estado == 'PENDIENTE'}"
+                                 class="modal fade"
+                                 th:id="${'modalCancelar-' + c.idCita}"
+                                 tabindex="-1"
+                                 aria-hidden="true">
+
+                                <div class="modal-dialog modal-dialog-centered">
+
+                                    <div class="modal-content"
+                                         style="border:0;
+                                         border-radius:18px;
+                                         overflow:hidden">
+
+                                        <div class="modal-header"
+                                             style="background:#FCEEF3">
+
+                                            <h5 class="modal-title"
+                                                style="color:#be4562">
+
+                                                [[#{cita.confirmarCancelar}]]
+
+                                            </h5>
+
+                                            <button type="button"
+                                                    class="btn-close"
+                                                    data-bs-dismiss="modal"
+                                                    aria-label="Cerrar">
+                                            </button>
+
+                                        </div>
+
+                                        <form th:action="@{/cliente/cita/cancelar}"
+                                              method="post">
+
+                                            <div class="modal-body p-4">
+
+                                                <input type="hidden"
+                                                       name="idCita"
+                                                       th:value="${c.idCita}">
+
+                                                <p>
+
+                                                    ¿Desea cancelar la cita
+                                                    de la mascota
+
+                                                    <strong th:text="${c.mascota.nombre}">
+                                                    </strong>?
+
+                                                </p>
+
+                                                <div class="rounded-3 p-3"
+                                                     style="background:#FAF9F6">
+
+                                                    <p>
+
+                                                        <strong>
+                                                            [[#{cita.fecha}]]:
+                                                        </strong>
+
+                                                        <span th:text="${#temporals.format(
+                                                              c.fecha, 'dd/MM/yyyy')}">
+                                                        </span>
+
+                                                    </p>
+
+                                                    <p class="mb-0">
+
+                                                        <strong>
+                                                            [[#{cita.hora}]]:
+                                                        </strong>
+
+                                                        <span th:text="${#temporals.format(
+                                                              c.hora, 'HH:mm')}">
+                                                        </span>
+
+                                                    </p>
+
+                                                </div>
+
+                                            </div>
+
+                                            <div class="modal-footer">
+
+                                                <button type="button"
+                                                        class="vet-btn vet-btn-light"
+                                                        data-bs-dismiss="modal">
+
+                                                    [[#{accion.cerrar}]]
+
+                                                </button>
+
+                                                <button type="submit"
+                                                        class="vet-btn"
+                                                        style="background:#be4562;
+                                                        color:#ffffff">
+
+                                                    [[#{cita.cancelar}]]
+
+                                                </button>
+
+                                            </div>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </th:block>
+
+                    </section>
+
+                    <!-- Historial medico -->
+                    <section th:if="${vista == 'historiales'}">
+
+                        <div class="vet-panel mb-4">
+
+                            <div class="vet-panel-head">
+
+                                <h2>[[#{historial.consultar}]]</h2>
+
+                            </div>
+
+                            <form th:action="@{/cliente/portal}"
+                                  method="get"
+                                  class="vet-form-grid">
+
+                                <input type="hidden"
+                                       name="vista"
+                                       value="historiales">
+
+                                <div>
+
+                                    <label for="filtroMascota">
+                                        [[#{historial.mascota}]]
+                                    </label>
+
+                                    <select id="filtroMascota"
+                                            name="idMascota">
+
+                                        <option value="">
+                                            [[#{cliente.todasMascotas}]]
+                                        </option>
+
+                                        <option th:each="m : ${mascotas}"
+                                                th:value="${m.idMascota}"
+                                                th:selected="${idMascota
+                                                == m.idMascota}"
+                                                th:text="${m.nombre}">
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="d-flex align-items-end gap-2">
+
+                                    <button type="submit"
+                                            class="vet-btn">
+
+                                        [[#{accion.buscar}]]
+
+                                    </button>
+
+                                    <a th:href="@{/cliente/portal(
+                                       vista='historiales')}"
+                                       class="vet-btn vet-btn-light">
+
+                                        [[#{historial.limpiar}]]
+
+                                    </a>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                        <!-- Registros medicos -->
+                        <div class="vet-panel">
+
+                            <div class="vet-panel-head">
+
+                                <h2>[[#{historial.listado}]]</h2>
+
+                                <span class="text-muted small"
+                                      th:text="${totalHistoriales
+                                      + ' registros'}">
+                                </span>
+
+                            </div>
+
+                            <article class="vet-record"
+                                     th:each="h : ${historiales}">
+
+                                <div class="d-flex
+                                     justify-content-between
+                                     align-items-start
+                                     gap-3 flex-wrap">
+
+                                    <div>
+
+                                        <h3>
+
+                                            <span th:text="${h.mascota.especie
+                                                  != null
+                                                  and #strings.toLowerCase(
+                                                  h.mascota.especie)
+                                                  .contains('gato') ? '🐱'
+                                                  : (h.mascota.especie != null
+                                                  and #strings.toLowerCase(
+                                                  h.mascota.especie)
+                                                  .contains('perro')
+                                                  ? '🐶' : '🐾')}">
+                                            </span>
+
+                                            <span th:text="${h.mascota.nombre}">
+                                            </span>
+
+                                        </h3>
+
+                                        <p>
+
+                                            <strong>
+                                                [[#{historial.veterinario}]]:
+                                            </strong>
+
+                                            <span th:text="${h.veterinario
+                                                  != null
+                                                  ? h.veterinario.nombre
+                                                  : 'No indicado'}">
+                                            </span>
+
+                                        </p>
+
+                                    </div>
+
+                                    <span class="vet-date"
+                                          th:text="${h.fecha != null
+                                          ? #temporals.format(
+                                          h.fecha, 'dd/MM/yyyy') : '-'}">
+                                    </span>
+
+                                </div>
+
+                                <hr>
+
+                                <p>
+
+                                    <strong>
+                                        [[#{historial.diagnostico}]]:
+                                    </strong>
+
+                                    <span th:text="${h.diagnostico}">
+                                    </span>
+
+                                </p>
+
+                                <p>
+
+                                    <strong>
+                                        [[#{historial.tratamiento}]]:
+                                    </strong>
+
+                                    <span th:text="${h.tratamiento}">
+                                    </span>
+
+                                </p>
+
+                                <p>
+
+                                    <strong>
+                                        [[#{historial.observaciones}]]:
+                                    </strong>
+
+                                    <span th:text="${h.observaciones != null
+                                          and !h.observaciones.isBlank()
+                                          ? h.observaciones
+                                          : 'Sin observaciones'}">
+                                    </span>
+
+                                </p>
+
+                            </article>
+
+                            <div class="vet-empty"
+                                 th:if="${historiales.isEmpty()}">
+
+                                [[#{historial.vacio}]]
+
+                            </div>
+
+                            <div class="text-muted small mt-3">
+
+                                🔒 [[#{cliente.historialConsulta}]]
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </main>
+
+                <footer class="vet-footer">
+
+                    VetCare · Plataforma de gestión veterinaria
+
+                </footer>
+
+            </div>
+
+        </div>
+
+    </body>
+
+</html>

@@ -38,16 +38,22 @@ public class HistorialMedicoService {
     @Transactional(readOnly = true)
     public List<HistorialMedico> getHistoriales() {
 
-        return historialMedicoRepository.findAllByOrderByFechaDesc();
+        return historialMedicoRepository
+                .findAllByOrderByFechaDesc();
     }
 
     @Transactional(readOnly = true)
-    public List<HistorialMedico> getHistorialesPorVeterinario(Long idVeterinario) {
-        return historialMedicoRepository.findByVeterinario_IdUsuarioOrderByFechaDesc(idVeterinario);
+    public List<HistorialMedico> getHistorialesPorVeterinario(
+            Long idVeterinario) {
+
+        return historialMedicoRepository
+                .findByVeterinario_IdUsuarioOrderByFechaDesc(
+                        idVeterinario);
     }
 
     @Transactional(readOnly = true)
-    public Optional<HistorialMedico> getHistorial(Long idHistorial) {
+    public Optional<HistorialMedico> getHistorial(
+            Long idHistorial) {
 
         return historialMedicoRepository.findById(idHistorial);
     }
@@ -57,7 +63,26 @@ public class HistorialMedicoService {
             Long idMascota) {
 
         return historialMedicoRepository
-                .findByMascota_IdMascotaOrderByFechaDesc(idMascota);
+                .findByMascota_IdMascotaOrderByFechaDesc(
+                        idMascota);
+    }
+
+    @Transactional(readOnly = true)
+    public List<HistorialMedico> getHistorialesPorCliente(
+            Long idCliente) {
+
+        return historialMedicoRepository
+                .findByMascota_IdClienteOrderByFechaDesc(
+                        idCliente);
+    }
+
+    @Transactional(readOnly = true)
+    public List<HistorialMedico> getHistorialesPorMascotaCliente(
+            Long idCliente, Long idMascota) {
+
+        return historialMedicoRepository
+                .findByMascota_IdClienteAndMascota_IdMascotaOrderByFechaDesc(
+                        idCliente, idMascota);
     }
 
     @Transactional
@@ -75,14 +100,15 @@ public class HistorialMedicoService {
                 || (historialMedico.getObservaciones() != null
                 && historialMedico.getObservaciones().length() > 255)) {
 
-            throw new IllegalArgumentException("historial.errorDatos");
+            throw new IllegalArgumentException(
+                    "historial.errorDatos");
         }
 
         if (idCita != null) {
 
             cita = citaRepository.findById(idCita)
                     .orElseThrow(() -> new IllegalArgumentException(
-                            "historial.errorCita"));
+                    "historial.errorCita"));
 
             if (!"PENDIENTE".equals(cita.getEstado())) {
 
@@ -128,11 +154,12 @@ public class HistorialMedicoService {
 
         Mascota mascota = mascotaRepository.findById(idMascota)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "historial.errorMascota"));
+                "historial.errorMascota"));
 
-        Usuario veterinario = usuarioRepository.findById(idVeterinario)
+        Usuario veterinario = usuarioRepository
+                .findById(idVeterinario)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "historial.errorVeterinario"));
+                "historial.errorVeterinario"));
 
         if (!"VETERINARIO".equals(veterinario.getRol())
                 || !veterinario.isEstado()) {

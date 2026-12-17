@@ -1166,3 +1166,10 @@
     border-radius:50%; 
     background:#35A779; 
 }
+
+/* Variables compartidas de los portales */
+
+.vet-portal {
+    --admin-teal: var(--vc-teal);
+    --admin-dark: var(--vc-dark);
+}

@@ -22,6 +22,7 @@ public class IndexController {
     public IndexController(UsuarioService usuarioService,
             MascotaService mascotaService,
             CitaService citaService) {
+
         this.usuarioService = usuarioService;
         this.mascotaService = mascotaService;
         this.citaService = citaService;
@@ -35,26 +36,42 @@ public class IndexController {
 
         boolean esAdmin = authentication != null
                 && authentication.getAuthorities().stream()
-                        .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
+                        .anyMatch(a -> "ROLE_ADMIN"
+                        .equals(a.getAuthority()));
 
         model.addAttribute("esAdmin", esAdmin);
 
         boolean esVeterinario = authentication != null
                 && authentication.getAuthorities().stream()
-                        .anyMatch(a -> "ROLE_VETERINARIO".equals(a.getAuthority()));
+                        .anyMatch(a -> "ROLE_VETERINARIO"
+                        .equals(a.getAuthority()));
+
+        boolean esCliente = authentication != null
+                && authentication.getAuthorities().stream()
+                        .anyMatch(a -> "ROLE_CLIENTE"
+                        .equals(a.getAuthority()));
 
         if (esVeterinario) {
+
             return "redirect:/veterinario/portal";
         }
 
+        if (esCliente) {
+
+            return "redirect:/cliente/portal";
+        }
+
         if (esAdmin) {
+
             var usuarios = usuarioService.getUsuarios();
             var mascotas = mascotaService.listarMascotas();
+
             LocalDate hoy = LocalDate.now();
 
             List<Cita> citasHoy = citaService.getCitas().stream()
                     .filter(c -> hoy.equals(c.getFecha()))
-                    .filter(c -> !"CANCELADA".equalsIgnoreCase(c.getEstado()))
+                    .filter(c -> !"CANCELADA"
+                    .equalsIgnoreCase(c.getEstado()))
                     .toList();
 
             model.addAttribute("totalUsuarios", usuarios.size());
@@ -67,6 +84,7 @@ public class IndexController {
         }
 
         model.addAttribute("panel", panel);
+
         return "index";
     }
 }
