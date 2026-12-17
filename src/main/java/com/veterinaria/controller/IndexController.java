@@ -39,6 +39,14 @@ public class IndexController {
 
         model.addAttribute("esAdmin", esAdmin);
 
+        boolean esVeterinario = authentication != null
+                && authentication.getAuthorities().stream()
+                        .anyMatch(a -> "ROLE_VETERINARIO".equals(a.getAuthority()));
+
+        if (esVeterinario) {
+            return "redirect:/veterinario/portal";
+        }
+
         if (esAdmin) {
             var usuarios = usuarioService.getUsuarios();
             var mascotas = mascotaService.listarMascotas();

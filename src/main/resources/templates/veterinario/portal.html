@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+<div class="vet-portal">
+    <aside class="vet-sidebar">
+        <div>
+            <div class="vet-brand"><div class="vet-logo">🐾</div><div><strong>VetCare</strong><small>SALUD &amp; AMOR ANIMAL</small></div></div>
+            <div class="vet-profile"><strong th:text="${veterinario.nombre}">Veterinario</strong><span>● Portal Veterinario</span></div>
+            <div class="vet-menu-label">GESTIÓN CLÍNICA</div>
+            <nav class="vet-nav">
+                <a th:href="@{/veterinario/portal(vista='citas')}" th:classappend="${vista == 'citas'} ? 'active' : ''">🗓️ Agenda de citas</a>
+                <a th:href="@{/veterinario/portal(vista='mascotas')}" th:classappend="${vista == 'mascotas'} ? 'active' : ''">🐾 Mascotas</a>
+                <a th:href="@{/veterinario/portal(vista='historiales')}" th:classappend="${vista == 'historiales'} ? 'active' : ''">📋 Historiales</a>
+            </nav>
+        </div>
+        <div class="vet-side-note"><strong>Consultorio VetCare</strong>Registra diagnósticos, tratamientos y observaciones en los expedientes de tus pacientes.</div>
+    </aside>
+
+    <div class="vet-main">
+        <header class="vet-topbar">
+            <div>
+                <p class="vet-kicker">PORTAL VETERINARIO</p>
+                <h1 th:text="${vista == 'citas' ? 'Agenda de citas' : (vista == 'mascotas' ? 'Mascotas registradas' : 'Historiales médicos')}">Agenda de citas</h1>
+                <p class="vet-subtitle" th:text="${vista == 'citas' ? 'Consulta las citas que tienes asignadas.' : (vista == 'mascotas' ? 'Consulta las mascotas relacionadas con tu agenda clínica.' : 'Revisa y registra información clínica de tus pacientes.')}">Gestiona tus pacientes.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="vet-date" th:text="${#temporals.format(hoy,'dd MMM yyyy')}">17 dic 2026</span><form th:action="@{/logout}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button class="vet-btn" type="submit" style="background:#fff1f2;color:#be4562;border:1px solid #f5d3dc">Cerrar sesión</button></form></div>
+        </header>
+
+        <main class="vet-content">
+            <div th:if="${exitoPortal}" class="vet-alert alert alert-success" th:text="${exitoPortal}"></div>
+            <div th:if="${errorPortal}" class="vet-alert alert alert-danger" th:text="${errorPortal}"></div>
+
+            <section th:if="${vista == 'citas'}">
+                <div class="vet-kpis">
+                    <div class="vet-kpi"><span>Citas de hoy</span><strong th:text="${citasHoy}">0</strong></div>
+                    <div class="vet-kpi"><span>Pendientes</span><strong th:text="${pendientes}">0</strong></div>
+                    <div class="vet-kpi"><span>Atendidas</span><strong th:text="${atendidas}">0</strong></div>
+                    <div class="vet-kpi"><span>Mis pacientes</span><strong th:text="${totalMascotas}">0</strong></div>
+                </div>
+                <div class="vet-panel">
+                    <div class="vet-panel-head"><h2>Agenda de consultas</h2><span class="text-muted small" th:text="${citas.size() + ' citas asignadas'}">0 citas asignadas</span></div>
+                    <div class="table-responsive" th:if="${!citas.isEmpty()}">
+                        <table class="vet-table"><thead><tr><th>Fecha</th><th>Hora</th><th>Mascota</th><th>Motivo</th><th>Estado</th></tr></thead><tbody>
+                        <tr th:each="c : ${citas}"><td th:text="${#temporals.format(c.fecha,'dd/MM/yyyy')}"></td><td th:text="${#temporals.format(c.hora,'HH:mm')}"></td><td><strong th:text="${c.mascota.nombre}"></strong><div class="text-muted" style="font-size:10px" th:text="${c.mascota.especie}"></div></td><td th:text="${c.motivo}"></td><td><span class="vet-pill" th:classappend="${c.estado == 'ATENDIDA' ? ' atendida' : (c.estado == 'CANCELADA' ? ' cancelada' : '')}" th:text="${c.estado}"></span></td></tr>
+                        </tbody></table>
+                    </div>
+                    <div class="vet-empty" th:if="${citas.isEmpty()}">No tienes citas asignadas por el momento.</div>
+                </div>
+            </section>
+
+            <section th:if="${vista == 'mascotas'}">
+                <div class="vet-panel"><div class="vet-panel-head"><h2>Mis pacientes</h2><span class="text-muted small" th:text="${totalMascotas + ' mascotas'}"></span></div>
+                    <div class="vet-card-grid" th:if="${!mascotas.isEmpty()}">
+                        <article class="vet-pet-card" th:each="m : ${mascotas}"><div style="font-size:24px;margin-bottom:9px" th:text="${m.especie != null and #strings.toLowerCase(m.especie).contains('gato') ? '🐱' : '🐶'}">🐾</div><h3 th:text="${m.nombre}">Mascota</h3><p th:text="${m.especie + (m.raza != null ? ' · ' + m.raza : '')}">Especie</p><p th:text="${'Edad: ' + (m.edad != null ? m.edad : 'No indicada')}">Edad</p><a class="vet-btn vet-btn-light mt-2" th:href="@{/veterinario/portal(vista='historiales')}" style="font-size:11px">Ver historiales</a></article>
+                    </div>
+                    <div class="vet-empty" th:if="${mascotas.isEmpty()}">Todavía no hay mascotas vinculadas a tus citas o historiales.</div>
+                </div>
+            </section>
+
+            <section th:if="${vista == 'historiales'}">
+                <div class="vet-panel mb-4">
+                    <div class="vet-panel-head"><h2>Registrar historial médico</h2></div>
+                    <form th:action="@{/veterinario/historial/guardar}" method="post" class="vet-form-grid">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <div><label for="idMascota">Mascota</label><select id="idMascota" name="idMascota" required><option value="">Selecciona una mascota</option><option th:each="m : ${mascotas}" th:value="${m.idMascota}" th:text="${m.nombre + ' · ' + m.especie}"></option></select></div>
+                        <div><label for="idCita">Cita relacionada (opcional)</label><select id="idCita" name="idCita"><option value="">Sin cita vinculada</option><option th:each="c : ${citasParaHistorial}" th:value="${c.idCita}" th:text="${#temporals.format(c.fecha,'dd/MM/yyyy') + ' ' + #temporals.format(c.hora,'HH:mm') + ' · ' + c.mascota.nombre}"></option></select></div>
+                        <div class="full"><label for="diagnostico">Diagnóstico</label><textarea id="diagnostico" name="diagnostico" maxlength="255" rows="2" required></textarea></div>
+                        <div class="full"><label for="tratamiento">Tratamiento / Prescripción</label><textarea id="tratamiento" name="tratamiento" maxlength="255" rows="2" required></textarea></div>
+                        <div class="full"><label for="observaciones">Observaciones (opcional)</label><textarea id="observaciones" name="observaciones" maxlength="255" rows="2"></textarea></div>
+                        <div class="full"><button type="submit" class="vet-btn">Guardar historial médico</button></div>
+                    </form>
+                </div>
+                <div class="vet-panel"><div class="vet-panel-head"><h2>Mis historiales registrados</h2><span class="text-muted small" th:text="${totalHistoriales + ' registros'}"></span></div>
+                    <article class="vet-record" th:each="h : ${historiales}"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3 th:text="${h.mascota.nombre}">Mascota</h3><p th:text="${'Diagnóstico: ' + h.diagnostico}"></p><p th:text="${'Tratamiento: ' + h.tratamiento}"></p><p th:if="${h.observaciones != null and !h.observaciones.isEmpty()}" th:text="${'Observaciones: ' + h.observaciones}"></p></div><span class="vet-date" th:text="${h.fecha != null ? #temporals.format(h.fecha,'dd/MM/yyyy') : ''}"></span></div></article>
+                    <div class="vet-empty" th:if="${historiales.isEmpty()}">Aún no has registrado historiales médicos.</div>
+                </div>
+            </section>
+        </main>
+        <footer class="vet-footer">VetCare · Plataforma de gestión veterinaria</footer>
+    </div>
+</div>
+</body>
+</html>

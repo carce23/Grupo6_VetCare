@@ -51,6 +51,9 @@ public class SecurityConfig {
             .requestMatchers("/cliente/**")
                     .hasRole("CLIENTE")
 
+            .requestMatchers("/veterinario/**")
+                    .hasRole("VETERINARIO")
+
             .requestMatchers("/usuario/**", "/producto/**")
                 .hasRole("ADMIN")
 

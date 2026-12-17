@@ -12,6 +12,8 @@ public interface CitaRepository extends JpaRepository<Cita, Long> {
 
     public List<Cita> findAllByOrderByFechaAscHoraAsc();
 
+    public List<Cita> findByVeterinario_IdUsuarioOrderByFechaAscHoraAsc(Long idVeterinario);
+
     public List<Cita> findByEstadoOrderByFechaAscHoraAsc(
             String estado);
 

@@ -11,6 +11,8 @@ public interface HistorialMedicoRepository
 
     public List<HistorialMedico> findAllByOrderByFechaDesc();
 
+    public List<HistorialMedico> findByVeterinario_IdUsuarioOrderByFechaDesc(Long idVeterinario);
+
     public List<HistorialMedico>
             findByMascota_IdMascotaOrderByFechaDesc(Long idMascota);
 }

@@ -36,6 +36,11 @@ public class CitaService {
     }
 
     @Transactional(readOnly = true)
+    public List<Cita> getCitasPorVeterinario(Long idVeterinario) {
+        return citaRepository.findByVeterinario_IdUsuarioOrderByFechaAscHoraAsc(idVeterinario);
+    }
+
+    @Transactional(readOnly = true)
     public Optional<Cita> getCita(Long idCita) {
 
         return citaRepository.findById(idCita);

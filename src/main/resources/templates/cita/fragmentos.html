@@ -4,27 +4,32 @@
     <body>
         <section th:fragment="agregar">
 
-            <div class="row py-4 mb-2 bg-light">
-
+            <div class="row py-3 mb-2 bg-light">
                 <div class="col-md-1"></div>
 
                 <div class="col-md-10">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
 
-                    <button type="button"
-                            class="btn btn-primary"
-                            data-bs-toggle="modal"
-                            data-bs-target="#agregarCitaModal"
-                            th:disabled="${mascotas.empty or veterinarios.empty}">
+                        <button type="button"
+                                class="btn btn-primary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#agregarCitaModal"
+                                th:disabled="${mascotas.empty or veterinarios.empty}">
+                            [[#{cita.agregar}]]
+                        </button>
 
-                        [[#{cita.agregar}]]
+                        <div class="card appointment-total-card">
+                            <div class="card-body">
+                                <span>[[#{cita.total}]]</span>
+                                <strong>[[${totalCitas}]]</strong>
+                            </div>
+                        </div>
 
-                    </button>
+                    </div>
 
                     <div class="alert alert-warning mt-3"
                          th:if="${mascotas.empty or veterinarios.empty}">
-
                         [[#{cita.sinDatos}]]
-
                     </div>
 
                     <div class="alert alert-success mt-3"
@@ -36,9 +41,7 @@
                          th:if="${error}"
                          th:text="${error}">
                     </div>
-
                 </div>
-
             </div>
 
             <div class="modal fade"
@@ -310,27 +313,6 @@
                     </div>
 
                 </div>
-
-                <div class="col-md-3">
-
-                    <div class="card text-center bg-success text-white mb-3">
-
-                        <div class="card-body">
-
-                            <h3>[[#{cita.total}]]</h3>
-
-                            <h4 class="fs-2">
-
-                                [[${totalCitas}]]
-
-                            </h4>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
             </div>
 
         </section>

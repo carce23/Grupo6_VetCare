@@ -42,6 +42,11 @@ public class HistorialMedicoService {
     }
 
     @Transactional(readOnly = true)
+    public List<HistorialMedico> getHistorialesPorVeterinario(Long idVeterinario) {
+        return historialMedicoRepository.findByVeterinario_IdUsuarioOrderByFechaDesc(idVeterinario);
+    }
+
+    @Transactional(readOnly = true)
     public Optional<HistorialMedico> getHistorial(Long idHistorial) {
 
         return historialMedicoRepository.findById(idHistorial);
