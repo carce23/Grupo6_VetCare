@@ -1,5 +1,7 @@
 # VetCare
 
+<img src="src/main/resources/static/images/vetcare-logo.png" alt="Logo de VetCare" width="150">
+
 **Plataforma web de gestión veterinaria**
 
 VetCare es un proyecto académico del Grupo 6 del curso Desarrollo de Aplicaciones Web y Patrones. Su propósito es centralizar la información de una clínica veterinaria y facilitar la administración de usuarios, mascotas, citas e historiales médicos.
@@ -47,6 +49,10 @@ Las citas se registran inicialmente como `PENDIENTE` y pueden pasar a `CANCELADA
 
 VetCare utiliza el patrón Modelo-Vista-Controlador (MVC), junto con capas de servicios y repositorios para separar las responsabilidades de la aplicación.
 
+```text
+database/
+└── vetcare_db.sql       # Script de instalación manual
+
 src/main/
 ├── java/com/veterinaria/
 │   ├── config/          # Configuración de seguridad
@@ -62,6 +68,7 @@ src/main/
     ├── templates/       # Vistas Thymeleaf y fragmentos
     ├── application.properties
     └── messages.properties
+```
 
 Los controladores reciben las solicitudes y preparan los datos de las vistas. Los servicios aplican las reglas de negocio y los repositorios realizan las operaciones de persistencia mediante JPA.
 
@@ -93,13 +100,19 @@ git clone https://github.com/carce23/Grupo6_VetCare.git
 cd Grupo6_VetCare
 ```
 
-### 2. Crear la base de datos
+### 2. Preparar la base de datos
 
-Ejecutar en MySQL:
+El script [database/vetcare_db.sql](database/vetcare_db.sql) incluye las cuatro tablas utilizadas por la aplicación, sus relaciones y registros ficticios de demostración.
 
-```sql
-CREATE DATABASE IF NOT EXISTS vetcare_db;
+Para una instalación local nueva, abrir MySQL Workbench, cargar el archivo SQL y ejecutarlo en un servidor MySQL. También puede importarse desde la raíz del proyecto mediante:
+
+```bash
+mysql -u tu_usuario_mysql -p < database/vetcare_db.sql
 ```
+
+El script crea la base de datos `vetcare_db` si no existe. Los datos de ejemplo se insertan solamente cuando las cuatro tablas están vacías.
+
+No ejecutar el script sobre una base de datos de trabajo existente. El archivo SQL se incluye como recurso de instalación manual y no se ejecuta automáticamente al iniciar Spring Boot.
 
 ### 3. Configurar la conexión
 
@@ -122,7 +135,7 @@ export SPRING_DATASOURCE_PASSWORD
 
 No publicar contraseñas, credenciales ni claves privadas en GitHub.
 
-Hibernate actualiza el esquema de las entidades al iniciar la aplicación. Para acceder al sistema también se necesita una cuenta activa previamente registrada con una contraseña almacenada mediante BCrypt. Si se parte de una base de datos vacía, se debe preparar una cuenta administrativa inicial o restaurar un respaldo autorizado de demostración; el repositorio no incluye un script de inicialización de usuarios.
+Hibernate actualiza el esquema de las entidades al iniciar la aplicación. El script SQL proporciona cuentas de ejemplo con contraseñas almacenadas mediante hashes BCrypt para verificar los tres perfiles en una instalación local nueva.
 
 ### 4. Ejecutar el proyecto
 
@@ -140,7 +153,19 @@ Abrir en el navegador:
 
 [http://localhost:8081](http://localhost:8081)
 
-Ingresar con las credenciales de una cuenta activa. El sistema redirige al portal correspondiente a su rol.
+Ingresar con una cuenta activa. El sistema redirige al portal correspondiente a su rol.
+
+#### Cuentas de demostración
+
+Si se importó el script en una base nueva, se pueden utilizar estas cuentas ficticias para revisar la aplicación:
+
+| Rol | Correo | Contraseña de demostración |
+| --- | --- | --- |
+| ADMIN | ana.admin@ejemplo.com | `VetCareDemoAdmin2026!` |
+| CLIENTE | carlos.cliente@ejemplo.com | `VetCareDemoCliente2026!` |
+| VETERINARIO | laura.vet@ejemplo.com | `VetCareDemoVet2026!` |
+
+Estas contraseñas son exclusivamente de demostración local, no son credenciales de MySQL ni cuentas reales. No usar estas cuentas en producción. En caso de utilizar una base de datos preexistente, iniciar sesión con las cuentas registradas en esa base.
 
 ## Validaciones y seguridad
 
